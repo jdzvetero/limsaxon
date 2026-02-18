@@ -1,0 +1,51 @@
+# GRAPHQL SCHEMA FOR LIMS SYSTEM
+#
+# GraphQL provides a flexible query language where clients
+# can request exactly the data they need
+#
+# QUERIES = Read operations
+# MUTATIONS = Write operations (like REST POST, PUT, DELETE)
+
+# The Sample type defines what data a sample has
+type Sample {
+    sampleId: ID!       # ! means required/non-null
+    sampleName: String!
+    sampleType: String!
+    status: String!
+}
+
+# Input type for creating a sample
+# Used in mutations because we need to send data
+input CreateSampleInput {
+    sampleName: String!
+    sampleType: String!
+    status: String!
+}
+
+# Input type for updating a sample
+input UpdateSampleInput {
+    sampleName: String!
+    sampleType: String!
+    status: String!
+}
+
+# QUERY OPERATIONS (Read)
+type Query {
+    # Get all samples
+    getAllSamples: [Sample!]!
+    
+    # Get single sample by ID
+    getSampleById(sampleId: ID!): Sample
+}
+
+# MUTATION OPERATIONS (Write)
+type Mutation {
+    # Create new sample
+    createSample(input: CreateSampleInput!): String!
+    
+    # Update existing sample
+    updateSample(sampleId: ID!, input: UpdateSampleInput!): String!
+    
+    # Delete sample
+    deleteSample(sampleId: ID!): String!
+}
